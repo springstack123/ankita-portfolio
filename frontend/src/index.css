@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Palette: Navy / Teal / Sky Blue / Beige / White */
+@theme {
+  --color-navy: #2f4156;
+  --color-teal: #567c8d;
+  --color-teal-light: #8fb0c0; /* lighter teal tint, readable on navy */
+  --color-sky: #c8d9e6;
+  --color-beige: #f5eeeb;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy font-sans text-white antialiased;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    @apply bg-teal text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-teal;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+.glass {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(86 124 141 / 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+.card-light {
+  background: #fff;
+  border: 1px solid rgb(86 124 141 / 0.2);
+  box-shadow: 0 8px 24px rgb(47 65 86 / 0.08);
+}
+.card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  border-color: #567c8d;
+  box-shadow: 0 14px 34px rgb(47 65 86 / 0.22);
+}
+
+/* ---------- Ambient background animation ---------- */
+@keyframes orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(5vw, -3vh, 0) scale(1.1); }
+  66% { transform: translate3d(-4vw, 4vh, 0) scale(0.95); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0); opacity: 0.15; }
+  50% { transform: translateY(-30px); opacity: 0.6; }
+}
+.orb {
+  animation: orb 28s ease-in-out infinite;
+  will-change: transform;
+}
+.particle {
+  animation: drift 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb,
+  .particle {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
